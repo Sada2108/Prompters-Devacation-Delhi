@@ -1,0 +1,2545 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b1a" />
+  <title>Devcation'26 – Hack N Solve | GDG on Campus IGDTUW × IITD</title>
+  <meta name="description" content="Devcation'26 – Hack N Solve. Google Developer Groups on Campus — IGDTUW × IITD. Where Speed, Skill, and Code Converge." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #0d0b1a;
+      --bg-secondary: #100d20;
+      --bg-elevated: #16122a;
+      --accent-primary: #00FFB2;
+      --accent-secondary: #FF3D57;
+      --accent-tertiary: #FF8C42;
+      --text-primary: #FFFFFF;
+      --text-muted: #888888;
+      --border-subtle: rgba(255,255,255,0.08);
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(0,255,178,0.15);
+      --shadow-accent: 0 0 40px rgba(0,255,178,0.08);
+      --radius-8: 8px;
+      --radius-16: 16px;
+      --radius-20: 20px;
+      --grid-8: 8px;
+      --grid-16: 16px;
+      --grid-24: 24px;
+      --grid-32: 32px;
+      --grid-48: 48px;
+      --grid-64: 64px;
+      --grid-80: 80px;
+      --grid-96: 96px;
+      --grid-128: 128px;
+      --container: 1160px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x: hidden;
+      cursor: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body.is-intro {
+      overflow: hidden;
+    }
+    body.is-intro main {
+      opacity: 0;
+    }
+    main {
+      opacity: 1;
+      transition: opacity 0.7s ease;
+    }
+    body::before{
+      content:"";
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      mix-blend-mode: overlay;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    ::selection { background: rgba(0,255,178,0.25); color: var(--text-primary); }
+
+    .container {
+      width: min(var(--container), calc(100% - var(--grid-32)));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: var(--grid-128) 0;
+    }
+    @media (max-width: 768px) {
+      .section { padding: var(--grid-80) 0; }
+    }
+
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin: 0 0 var(--grid-16);
+    }
+
+    .h1, h1 {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.04;
+      font-size: clamp(36px, 5.2vw, 48px);
+    }
+
+    .h2, h2 {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+      font-size: clamp(28px, 3.6vw, 32px);
+    }
+
+    .h3, h3 {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.15;
+      font-size: clamp(18px, 2.2vw, 20px);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0;
+      font-size: clamp(14px, 1.6vw, 16px);
+    }
+    .caption {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Intro cinematic */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: #0a0a0a;
+      display: grid;
+      place-items: center;
+      transform: translateY(0);
+      will-change: transform;
+    }
+    .intro__inner {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      text-align: center;
+      transform: translateY(-6px);
+    }
+    .intro__skip {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: #888;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: none;
+    }
+    .intro__skip:hover { border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); }
+    .deer {
+      width: 300px;
+      height: 300px;
+      filter: drop-shadow(0 0 28px rgba(0,255,178,0.10));
+    }
+    .deer path {
+      fill: transparent;
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      opacity: 0.95;
+    }
+    .intro__title {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: clamp(26px, 4.2vw, 44px);
+      color: #fff;
+      display: inline-flex;
+      gap: 2px;
+      align-items: baseline;
+      min-height: 1.2em;
+    }
+    .intro__title.is-glitch { text-shadow: 0 0 18px rgba(0,255,178,0.25); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--grid-32);
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal.is-open { display: flex; }
+    .modal__card {
+      width: min(480px, 100%);
+      padding: var(--grid-48);
+      border-radius: var(--radius-20);
+      position: relative;
+    }
+    .modal__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.02);
+      color: rgba(255,255,255,0.9);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      cursor: none;
+    }
+    .modal__close:hover { border-color: rgba(0,255,178,0.45); color: var(--accent-primary); }
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .field label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.35);
+      color: rgba(255,255,255,0.92);
+      outline: none;
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus {
+      border-color: rgba(0,255,178,0.55);
+      box-shadow: 0 0 0 4px rgba(0,255,178,0.10);
+    }
+    .modal__actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--grid-16);
+      margin-top: var(--grid-24);
+    }
+    @media (max-width: 520px) { .modal__actions { grid-template-columns: 1fr; } }
+    .form-error {
+      margin-top: 12px;
+      color: var(--accent-secondary);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 1.5em;
+    }
+
+    .hero-badges {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.86);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge b { color: var(--accent-primary); font-weight: 700; letter-spacing: 0.12em; }
+    .hero-meta {
+      margin-top: var(--grid-16);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-16);
+      box-shadow: var(--shadow-accent);
+    }
+
+    /* Top progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      z-index: 200;
+      background: rgba(255,255,255,0.04);
+    }
+    .scroll-progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 16px rgba(0,255,178,0.35);
+      transform-origin: left center;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      mix-blend-mode: normal;
+    }
+    .cursor__ring {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-primary);
+      opacity: 0.5;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out), mix-blend-mode 0.25s var(--ease-out);
+      will-change: transform;
+    }
+    .cursor__dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      transform: translate(-50%, -50%);
+    }
+    .cursor.is-hover .cursor__ring {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 1;
+      mix-blend-mode: difference;
+    }
+
+    @media (pointer: coarse) {
+      body { cursor: auto; }
+      .cursor { display: none; }
+    }
+
+    /* Navbar */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: var(--grid-16) 0;
+      transition: all 0.4s ease;
+    }
+    .nav.is-glass {
+      background: rgba(10,10,10,0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--grid-24);
+    }
+    .logo {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 18px;
+      color: var(--accent-primary);
+      white-space: nowrap;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--grid-24);
+      justify-content: center;
+      flex: 1;
+    }
+    .nav__links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      transition: color 0.25s var(--ease-out);
+      position: relative;
+    }
+    .nav__links a:hover { color: var(--text-primary); }
+    .nav__links a.is-active { color: var(--accent-primary); }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: var(--radius-8);
+      border: 1px solid transparent;
+      padding: 10px 24px;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      cursor: none;
+      user-select: none;
+      overflow: hidden;
+      transform: translateZ(0);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--accent-primary);
+      color: #000;
+      box-shadow: 0 0 24px rgba(0,255,178,0.16);
+    }
+    .btn--primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.35), rgba(255,255,255,0.0));
+      transform: translateX(-120%);
+      transition: transform 0.7s var(--ease-out);
+      opacity: 0.9;
+      mix-blend-mode: overlay;
+    }
+    .btn--primary:hover::before { transform: translateX(120%); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+    .btn--ghost:hover { border-color: rgba(0,255,178,0.6); }
+
+    .nav__cta { display: flex; align-items: center; gap: var(--grid-16); }
+
+    .hamburger {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.02);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 99px;
+      position: relative;
+      transition: transform 0.35s var(--ease-out), background 0.35s var(--ease-out);
+    }
+    .hamburger span::before,
+    .hamburger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 99px;
+      transition: transform 0.35s var(--ease-out), top 0.35s var(--ease-out), opacity 0.2s var(--ease-out);
+    }
+    .hamburger span::before { top: -6px; }
+    .hamburger span::after { top: 6px; }
+    .hamburger.is-open span { background: transparent; }
+    .hamburger.is-open span::before { top: 0; transform: rotate(45deg); }
+    .hamburger.is-open span::after { top: 0; transform: rotate(-45deg); }
+
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-out);
+      display: grid;
+      place-items: center;
+    }
+    .mobile-nav.is-open { transform: translateX(0); }
+    .mobile-nav__inner {
+      width: min(520px, calc(100% - var(--grid-32)));
+    }
+    .mobile-nav a {
+      display: block;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 7.2vw, 32px);
+      padding: var(--grid-16) 0;
+      border-bottom: 1px solid var(--border-subtle);
+      color: rgba(255,255,255,0.92);
+      letter-spacing: -0.02em;
+    }
+    .mobile-nav a span {
+      color: var(--accent-primary);
+      opacity: 0.8;
+      margin-right: 10px;
+      font-size: 14px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__cta .btn { display: none; }
+      .hamburger { display: inline-flex; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 96px;
+      padding-bottom: var(--grid-96);
+      background: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(120,60,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 50%, rgba(0,255,178,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255,61,87,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 80%, rgba(0,255,178,0.04) 0%, transparent 60%);
+      animation: meshMove 8s ease-in-out infinite alternate;
+      filter: saturate(1.1);
+      z-index: 0;
+    }
+    @keyframes meshMove {
+      0% { transform: translate3d(0,0,0) scale(1); }
+      100% { transform: translate3d(5%, -4%, 0) scale(1.05); }
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1.1px, transparent 1.2px);
+      background-size: 40px 40px;
+      opacity: 1;
+      z-index: 1;
+      pointer-events: none;
+      mask-image: radial-gradient(circle at 50% 35%, rgba(0,0,0,1), rgba(0,0,0,0.35) 65%, rgba(0,0,0,0) 90%);
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: min(980px, calc(100% - var(--grid-32)));
+    }
+    .hero__tag {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      font-weight: 500;
+      margin: 0 0 var(--grid-16);
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .hero__tag::before, .hero__tag::after {
+      content: "·";
+      opacity: 0.9;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .hero__headline {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0;
+      font-size: clamp(56px, 10vw, 120px);
+      line-height: 0.95;
+    }
+    @media (max-width: 768px) {
+      .hero__headline { font-size: clamp(40px, 10vw, 72px); }
+    }
+    .hero__headline .char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    .hero__sub {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 400;
+      margin: var(--grid-16) 0 0;
+      font-size: clamp(18px, 3vw, 28px);
+      color: var(--text-muted);
+      max-width: 820px;
+      line-height: 1.3;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .hero__cta {
+      display: flex;
+      gap: var(--grid-16);
+      margin-top: var(--grid-48);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero__cta .btn {
+      padding: 14px 32px;
+      font-size: 16px;
+    }
+
+    /* Countdown */
+    .countdown {
+      margin-top: var(--grid-64);
+      padding: var(--grid-32) var(--grid-48);
+      display: flex;
+      gap: var(--grid-32);
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      .countdown { padding: var(--grid-24) var(--grid-24); gap: var(--grid-24); }
+    }
+    .cd__group {
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      min-width: 120px;
+    }
+    .cd__value {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 6vw, 72px);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      perspective: 800px;
+    }
+    .cd__digits { display: inline-flex; gap: 6px; }
+    .digit {
+      position: relative;
+      width: 0.72em;
+      height: 1.05em;
+      display: inline-block;
+      transform-style: preserve-3d;
+    }
+    .digit .front, .digit .back {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      backface-visibility: hidden;
+      transform-origin: center;
+      overflow: hidden;
+    }
+    .digit .front { transform: rotateX(0deg); }
+    .digit .back { transform: rotateX(90deg); }
+    .digit.is-flipping .front {
+      animation: flipFront 0.3s var(--ease-out) forwards;
+    }
+    .digit.is-flipping .back {
+      animation: flipBack 0.3s var(--ease-out) forwards;
+    }
+    @keyframes flipFront { to { transform: rotateX(-90deg); opacity: 0.6; } }
+    @keyframes flipBack { to { transform: rotateX(0deg); } }
+
+    .cd__label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .cd__divider {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--accent-primary);
+      font-size: clamp(22px, 3vw, 40px);
+      opacity: 0.9;
+      transform: translateY(-10%);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: var(--grid-32);
+      transform: translateX(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      z-index: 2;
+      color: var(--text-muted);
+      user-select: none;
+    }
+    .scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+    .chev {
+      width: 18px;
+      height: 18px;
+      border-right: 2px solid rgba(255,255,255,0.45);
+      border-bottom: 2px solid rgba(255,255,255,0.45);
+      transform: rotate(45deg);
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.55; }
+      50% { transform: rotate(45deg) translate(4px, 4px); opacity: 0.9; }
+    }
+
+    /* About */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--grid-64);
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; gap: var(--grid-48); }
+    }
+    .stats {
+      display: grid;
+      gap: var(--grid-24);
+    }
+    .stat-card {
+      padding: var(--grid-24) var(--grid-32);
+      display: flex;
+      align-items: center;
+      gap: var(--grid-24);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .stat-num {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 5.8vw, 56px);
+      color: var(--accent-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: rgba(255,255,255,0.92);
+    }
+
+    /* Tracks */
+    .center-header { text-align: center; max-width: 720px; margin: 0 auto var(--grid-64); }
+    @media (max-width: 768px) { .center-header { margin-bottom: var(--grid-48); } }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--grid-24);
+    }
+    @media (max-width: 1024px) { .cards-2 { grid-template-columns: 1fr; } }
+    .track-card {
+      padding: var(--grid-48);
+      border-radius: var(--radius-20);
+      transform-style: preserve-3d;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+      border: 1px solid rgba(0,255,178,0.15);
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-card::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(circle at 20% 20%, rgba(0,255,178,0.10), transparent 45%),
+                  radial-gradient(circle at 90% 40%, rgba(255,61,87,0.08), transparent 50%);
+      opacity: 0.0;
+      transition: opacity 0.3s var(--ease-out);
+      pointer-events:none;
+    }
+    .track-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,255,178,0.40);
+      box-shadow: 0 20px 60px rgba(0,255,178,0.12);
+    }
+    .track-card:hover::after{ opacity: 1; }
+    .track-card > * { position: relative; z-index: 1; }
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-primary);
+      margin-bottom: var(--grid-24);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,178,0.5);
+      color: rgba(255,255,255,0.9);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: var(--grid-24);
+    }
+    .track-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: var(--grid-24);
+      font-size: 14px;
+      color: var(--accent-primary);
+      letter-spacing: 0.02em;
+    }
+    .track-link svg { width: 14px; height: 14px; }
+
+    /* Constraints */
+    .constraints {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .constraint-item {
+      display: flex;
+      gap: var(--grid-16);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: flex-start;
+    }
+    .constraint-item .star {
+      color: var(--accent-primary);
+      font-size: 20px;
+      line-height: 1.1;
+      flex-shrink: 0;
+      transform: translateY(2px);
+    }
+    .constraint-item p {
+      margin: 0;
+      font-size: clamp(14px, 1.7vw, 16px);
+      color: rgba(255,255,255,0.92);
+      line-height: 1.7;
+    }
+
+    /* Timeline */
+    .timeline-wrap {
+      position: relative;
+      margin-top: var(--grid-64);
+    }
+    .timeline {
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: var(--grid-64) 0;
+      cursor: none;
+      touch-action: pan-x;
+    }
+    .timeline::-webkit-scrollbar { display: none; }
+    .timeline__inner {
+      position: relative;
+      display: flex;
+      gap: var(--grid-48);
+      padding: 0 var(--grid-64);
+      width: max-content;
+      align-items: flex-start;
+    }
+    @media (max-width: 768px) {
+      .timeline__inner { padding: 0 var(--grid-24); gap: var(--grid-32); }
+    }
+    .timeline__line {
+      position: absolute;
+      left: var(--grid-64);
+      right: var(--grid-64);
+      top: 54px;
+      height: 2px;
+      background: var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .timeline__line { left: var(--grid-24); right: var(--grid-24); }
+    }
+    .timeline__line > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 24px rgba(0,255,178,0.25);
+    }
+    .milestone {
+      width: 200px;
+      flex-shrink: 0;
+      padding-top: var(--grid-32);
+      transform-style: preserve-3d;
+    }
+    .milestone .date {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-primary);
+      background: var(--bg-primary);
+      box-shadow: 0 0 0 rgba(0,255,178,0.0);
+      transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+    }
+    .milestone.is-active .dot,
+    .milestone.is-past .dot {
+      background: var(--accent-primary);
+      box-shadow: 0 0 18px rgba(0,255,178,0.35);
+    }
+    .milestone.is-active .dot { transform: scale(1.08); }
+    .milestone .title {
+      margin: var(--grid-16) 0 8px;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .milestone .desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Evaluation */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-24);
+      margin-top: var(--grid-64);
+    }
+    @media (max-width: 768px) { .eval-grid { grid-template-columns: 1fr; } }
+    .flip {
+      perspective: 1200px;
+    }
+    .flip__inner {
+      position: relative;
+      min-height: 240px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+    .flip:hover .flip__inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      padding: var(--grid-32);
+      border-radius: var(--radius-20);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-accent);
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .face::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(circle at 12% 18%, rgba(0,255,178,0.10), transparent 48%),
+                  radial-gradient(circle at 92% 55%, rgba(255,61,87,0.08), transparent 52%);
+      opacity: 0.55;
+      pointer-events:none;
+    }
+    .face > * { position: relative; z-index: 1; }
+    .face--back { transform: rotateY(180deg); }
+    .score {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,178,0.45);
+      color: var(--accent-primary);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: rgba(0,255,178,0.06);
+    }
+    .eval-top {
+      display: flex;
+      gap: var(--grid-24);
+      align-items: center;
+      margin-bottom: var(--grid-24);
+    }
+    .ring {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 18px rgba(0,255,178,0.20));
+    }
+    .eval-title {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .eval-param {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .eval-back {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7;
+    }
+
+    /* Prizes */
+    .prizes {
+      display: grid;
+      justify-items: center;
+      gap: var(--grid-32);
+      text-align: center;
+    }
+    .big-accent {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--accent-primary);
+      font-size: clamp(64px, 10vw, 120px);
+      line-height: 0.95;
+    }
+    .subhead {
+      margin: 0;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 400;
+      color: rgba(255,255,255,0.92);
+      font-size: clamp(18px, 2.6vw, 24px);
+    }
+    .trophy {
+      width: 92px;
+      height: 92px;
+      margin-top: var(--grid-16);
+    }
+    .prize-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-24);
+      width: min(920px, 100%);
+      margin-top: var(--grid-16);
+    }
+    @media (max-width: 768px) { .prize-cards { grid-template-columns: 1fr; } }
+    .prize-card {
+      padding: var(--grid-32);
+      text-align: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .prize-amt {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--accent-primary);
+      font-size: clamp(32px, 5.4vw, 48px);
+      letter-spacing: -0.03em;
+      margin: var(--grid-16) 0 8px;
+    }
+    .note {
+      margin-top: var(--grid-48);
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: var(--text-muted);
+    }
+
+    /* Submission tabs */
+    .tabs {
+      margin-top: var(--grid-64);
+      max-width: 920px;
+      margin-inline: auto;
+    }
+    .tabbar {
+      display: flex;
+      gap: var(--grid-24);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+    .tab {
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 10px 0;
+      cursor: none;
+      letter-spacing: -0.01em;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 600;
+      position: relative;
+    }
+    .tab.is-active { color: var(--text-primary); }
+    .tab.is-active::after {
+      content:"";
+      position:absolute;
+      left: 0;
+      right: 0;
+      bottom: -11px;
+      height: 2px;
+      background: var(--accent-primary);
+      box-shadow: 0 0 16px rgba(0,255,178,0.35);
+    }
+    .tabpanel {
+      padding-top: var(--grid-32);
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .req {
+      display: flex;
+      gap: var(--grid-16);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: flex-start;
+    }
+    .req .n {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--accent-primary);
+      width: 28px;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .req p {
+      margin: 0;
+      font-size: clamp(14px, 1.7vw, 16px);
+      color: rgba(255,255,255,0.92);
+      line-height: 1.7;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 920px;
+      margin: var(--grid-64) auto 0;
+    }
+    .acc {
+      padding: var(--grid-24) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .acc__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--grid-24);
+      cursor: none;
+      user-select: none;
+    }
+    .acc__q {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .acc__icon {
+      font-size: 24px;
+      color: var(--accent-primary);
+      transition: transform 0.3s ease;
+      line-height: 1;
+    }
+    .acc.is-open .acc__icon { transform: rotate(45deg); }
+    .acc__a {
+      max-height: 0px;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease-out);
+    }
+    .acc__a p {
+      margin: 14px 0 0;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      background: #080808;
+      border-top: 1px solid var(--border-subtle);
+      padding: var(--grid-64) 0 var(--grid-48);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: var(--grid-48);
+      align-items: start;
+    }
+    @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-logo {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--accent-primary);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-muted);
+      transition: color 0.25s var(--ease-out);
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+    .socials { display: flex; gap: 12px; justify-content: flex-end; }
+    @media (max-width: 1024px) { .socials { justify-content: flex-start; } }
+    .social {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      transition: border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+      background: rgba(255,255,255,0.02);
+    }
+    .social:hover {
+      border-color: rgba(0,255,178,0.6);
+      color: var(--accent-primary);
+      box-shadow: 0 0 16px rgba(0,255,178,0.3);
+      transform: translateY(-2px);
+    }
+    .social svg { width: 20px; height: 20px; }
+    .copyright {
+      margin-top: var(--grid-48);
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* Global reveal baseline (GSAP animates from these) */
+    .reveal { opacity: 0; transform: translateY(14px); }
+
+    /* Touch devices: ensure interactions still usable */
+    @media (pointer: coarse) {
+      .btn, .hamburger, .acc__head, .timeline, .tab { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="false">
+    <button class="intro__skip" id="introSkip" data-hover>Skip →</button>
+    <div class="intro__inner">
+      <svg class="deer" viewBox="0 0 300 300" aria-label="Geometric deer" role="img">
+        <!-- Low-poly deer (triangular facets) -->
+        <g>
+          <!-- Antlers -->
+          <path d="M155 58 L182 44 L195 58 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+          <path d="M182 44 L210 52 L195 58 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+          <path d="M150 62 L128 44 L155 58 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+          <path d="M128 44 L104 54 L150 62 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+          <path d="M210 52 L226 72 L198 66 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+          <path d="M104 54 L84 78 L120 70 Z" stroke="#00FFB2" fill="#00FFB2" fill-opacity="0" data-intro-path />
+
+          <!-- Head -->
+          <path d="M150 62 L198 66 L182 102 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+          <path d="M150 62 L182 102 L132 104 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+          <path d="M132 104 L182 102 L170 136 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M132 104 L170 136 L120 140 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M120 140 L170 136 L156 160 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+          <path d="M170 136 L198 118 L190 148 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+
+          <!-- Neck / chest -->
+          <path d="M120 140 L156 160 L120 188 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M156 160 L190 148 L192 186 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M120 188 L156 160 L160 210 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+          <path d="M192 186 L156 160 L160 210 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+
+          <!-- Body -->
+          <path d="M120 188 L160 210 L118 236 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M160 210 L210 224 L118 236 Z" stroke="#FF3D57" fill="#FF3D57" fill-opacity="0" data-intro-path />
+          <path d="M210 224 L182 256 L118 236 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+
+          <!-- Legs -->
+          <path d="M132 236 L154 238 L140 276 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+          <path d="M164 240 L186 244 L178 278 Z" stroke="#FF8C42" fill="#FF8C42" fill-opacity="0" data-intro-path />
+        </g>
+      </svg>
+
+      <div class="intro__title" id="introTitle" aria-label="DEVCATION'26"></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring" id="cursorRing"></div>
+    <div class="cursor__dot" id="cursorDot"></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__bar">
+      <a class="logo" href="#top" data-nav>DEVCATION'26</a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about" data-nav>About</a>
+        <a href="#tracks" data-nav>Tracks</a>
+        <a href="#timeline" data-nav>Timeline</a>
+        <a href="#prizes" data-nav>Prizes</a>
+        <a href="#faq" data-nav>FAQ</a>
+      </nav>
+
+      <div class="nav__cta">
+        <a class="btn btn--primary" href="https://unstop.com/hackathons/devcation-hack-n-solve-iit-delhi-1659241" target="_blank" rel="noopener noreferrer" data-hover data-register>Register Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileNav" data-hover>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__inner">
+      <a href="#about" data-nav><span>01</span>About</a>
+      <a href="#tracks" data-nav><span>02</span>Tracks</a>
+      <a href="#timeline" data-nav><span>03</span>Timeline</a>
+      <a href="#prizes" data-nav><span>04</span>Prizes</a>
+      <a href="#faq" data-nav><span>05</span>FAQ</a>
+      <a href="#register" data-nav><span>06</span>Register</a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <p class="hero__tag reveal">Google Developer Groups on Campus — IGDTUW × IITD</p>
+        <h1 class="hero__headline" id="heroHeadline" aria-label="DEVCATION'26">DEVCATION'26</h1>
+        <p class="hero__sub" id="heroSub">Where Speed, Skill, and Code Converge</p>
+        <div class="hero-badges reveal" aria-label="Hero badges">
+          <span class="badge">Powered by <b>TigerGraph</b></span>
+          <span class="badge">Submission deadline: <b>4th Apr 2026</b></span>
+        </div>
+
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary" href="https://unstop.com/hackathons/devcation-hack-n-solve-iit-delhi-1659241" target="_blank" rel="noopener noreferrer" data-hover data-register>Register Now</a>
+          <a class="btn btn--ghost" href="#about" data-hover>Learn More</a>
+        </div>
+
+        <div class="countdown glass reveal" id="countdown" aria-label="Countdown to April 4, 2026 UTC">
+          <div class="cd__group">
+            <div class="cd__value"><div class="cd__digits" data-unit="days" aria-label="Days"></div></div>
+            <div class="cd__label">Days</div>
+          </div>
+          <div class="cd__divider" aria-hidden="true">:</div>
+          <div class="cd__group">
+            <div class="cd__value"><div class="cd__digits" data-unit="hours" aria-label="Hours"></div></div>
+            <div class="cd__label">Hours</div>
+          </div>
+          <div class="cd__divider" aria-hidden="true">:</div>
+          <div class="cd__group">
+            <div class="cd__value"><div class="cd__digits" data-unit="minutes" aria-label="Minutes"></div></div>
+            <div class="cd__label">Minutes</div>
+          </div>
+          <div class="cd__divider" aria-hidden="true">:</div>
+          <div class="cd__group">
+            <div class="cd__value"><div class="cd__digits" data-unit="seconds" aria-label="Seconds"></div></div>
+            <div class="cd__label">Seconds</div>
+          </div>
+        </div>
+        <div class="hero-meta reveal">🔥 <span id="reg-count">—</span> people already interested</div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="chev"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" style="background: var(--bg-secondary);">
+      <div class="container grid-2">
+        <div>
+          <p class="label reveal">01 / ABOUT</p>
+          <h1 class="h1 reveal">What is Devcation?</h1>
+          <p class="muted reveal" style="margin-top: var(--grid-24); max-width: 480px;">
+            Devcation is IGDTUW's flagship tech festival — a week-long celebration of building, designing, and innovating.
+            Hack N Solve is the hackathon track where participants build real solutions to real problems.
+          </p>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card glass tilt reveal" data-tilt>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Participants</div>
+          </div>
+          <div class="stat-card glass tilt reveal" data-tilt>
+            <div class="stat-num">24</div>
+            <div class="stat-label">Hours of Hacking</div>
+          </div>
+          <div class="stat-card glass tilt reveal" data-tilt>
+            <div class="stat-num">₹3,00,000+</div>
+            <div class="stat-label">in Prizes</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACKS -->
+    <section class="section" id="tracks" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="center-header">
+          <p class="label reveal">02 / TRACKS</p>
+          <h1 class="h1 reveal">Choose Your Battle</h1>
+          <p class="muted reveal" style="margin-top: var(--grid-16); max-width: 720px; margin-inline: auto;">
+            Two tracks. One weekend. Infinite ways to build something unforgettable.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="track-card glass tilt reveal" data-tilt>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16v14H7l-3 3V4z"></path>
+                <path d="M8 8h8"></path>
+                <path d="M8 12h6"></path>
+              </svg>
+            </div>
+            <h2 class="h2">Hack &amp; Solve</h2>
+            <p class="muted" style="margin-top: var(--grid-16);">
+              Build a working prototype solving a real problem using code and AI tools.
+              Show us what you can ship in 24 hours.
+            </p>
+            <div class="pill">CODING TRACK</div>
+            <a class="track-link" href="#submission" data-hover>
+              Explore Track
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h12"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </article>
+
+          <article class="track-card glass tilt reveal" data-tilt>
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 22l2-7 11-11 5 5-11 11-7 2z"></path>
+                <path d="M14 4l6 6"></path>
+              </svg>
+            </div>
+            <h2 class="h2">Devcation Revamp</h2>
+            <p class="muted" style="margin-top: var(--grid-16);">
+              Use AI and prompt engineering to redesign the official Devcation hackathon page.
+              Make it beautiful, functional, and unforgettable.
+            </p>
+            <div class="pill">DESIGN TRACK</div>
+            <a class="track-link" href="#constraints" data-hover>
+              Explore Track
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h12"></path>
+                <path d="M13 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRAINTS -->
+    <section class="section" id="constraints" style="background: var(--bg-elevated);">
+      <div class="container constraints">
+        <p class="label reveal">03 / CONSTRAINTS</p>
+        <h1 class="h1 reveal">Rules for the Revamp</h1>
+
+        <div style="margin-top: var(--grid-48);">
+          <div class="constraint-item reveal">
+            <div class="star">✦</div>
+            <p>Maximum 2 fonts across the entire design</p>
+          </div>
+          <div class="constraint-item reveal">
+            <div class="star">✦</div>
+            <p>Maximum 3 primary colors — use them with intention</p>
+          </div>
+          <div class="constraint-item reveal">
+            <div class="star">✦</div>
+            <p>Strict 8-point grid spacing system throughout</p>
+          </div>
+          <div class="constraint-item reveal">
+            <div class="star">✦</div>
+            <p>Accessible color contrast — WCAG AA minimum</p>
+          </div>
+          <div class="constraint-item reveal">
+            <div class="star">✦</div>
+            <p>At least 2–3 distinct micro-interaction concepts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="section" id="timeline" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="center-header" style="text-align: left; margin-inline: 0;">
+          <p class="label reveal">04 / TIMELINE</p>
+          <h1 class="h1 reveal">The Journey</h1>
+          <p class="muted reveal" style="margin-top: var(--grid-16); max-width: 720px;">
+            Drag, scroll, and follow the milestones — a timeline that feels like a product demo.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline" id="timelineScroller" aria-label="Timeline horizontal scroller">
+          <div class="timeline__inner" id="timelineInner">
+            <div class="timeline__line" aria-hidden="true"><span id="timelineProgress"></span></div>
+
+            <div class="milestone reveal" data-ms="0">
+              <div class="date">Mar 10</div>
+              <div class="dot" aria-hidden="true"></div>
+              <div class="title">Registration Opens</div>
+              <p class="desc">Sign up on Unstop</p>
+            </div>
+            <div class="milestone reveal" data-ms="1">
+              <div class="date">Mar 20</div>
+              <div class="dot" aria-hidden="true"></div>
+              <div class="title">Round 1 Online</div>
+              <p class="desc">Submit your initial design</p>
+            </div>
+            <div class="milestone reveal" data-ms="2">
+              <div class="date">Mar 25</div>
+              <div class="dot" aria-hidden="true"></div>
+              <div class="title">Shortlist Announced</div>
+              <p class="desc">Top teams move forward</p>
+            </div>
+            <div class="milestone reveal" data-ms="3">
+              <div class="date">Apr 5</div>
+              <div class="dot" aria-hidden="true"></div>
+              <div class="title">Final Round</div>
+              <p class="desc">Present at IGDTUW campus</p>
+            </div>
+            <div class="milestone reveal" data-ms="4">
+              <div class="date">Apr 15</div>
+              <div class="dot" aria-hidden="true"></div>
+              <div class="title">Winners Declared</div>
+              <p class="desc">Prizes &amp; certificates awarded</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVALUATION -->
+    <section class="section" id="evaluation" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="center-header">
+          <p class="label reveal">05 / EVALUATION</p>
+          <h1 class="h1 reveal">How You'll Be Judged</h1>
+          <p class="muted reveal" style="margin-top: var(--grid-16); max-width: 720px; margin-inline: auto;">
+            Four dimensions that separate a good submission from an unforgettable one.
+          </p>
+        </div>
+
+        <div class="eval-grid">
+          <div class="flip reveal">
+            <div class="flip__inner">
+              <div class="face face--front tilt" data-tilt>
+                <div class="score">10 PTS</div>
+                <div class="eval-top">
+                  <svg class="ring" viewBox="0 0 100 100" data-ring="1" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#00FFB2"/>
+                        <stop offset="1" stop-color="#FF3D57"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="url(#g1)" stroke-width="8" fill="none" stroke-linecap="round"
+                      stroke-dasharray="251.2" stroke-dashoffset="251.2" data-ring-stroke />
+                  </svg>
+                  <div>
+                    <p class="eval-title">Prompt Based</p>
+                    <p class="eval-param">Prompt Clarity &amp; Structure</p>
+                  </div>
+                </div>
+                <p class="caption">Flip to see what judges look for.</p>
+              </div>
+              <div class="face face--back">
+                <p class="eval-title" style="margin:0 0 var(--grid-16);">Prompt Clarity &amp; Structure</p>
+                <p class="eval-back">How well you structured your prompt to guide AI in designing the website.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal">
+            <div class="flip__inner">
+              <div class="face face--front tilt" data-tilt>
+                <div class="score">10 PTS</div>
+                <div class="eval-top">
+                  <svg class="ring" viewBox="0 0 100 100" data-ring="2" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="var(--accent-primary)" stroke-width="8" fill="none" stroke-linecap="round"
+                      stroke-dasharray="251.2" stroke-dashoffset="251.2" data-ring-stroke />
+                  </svg>
+                  <div>
+                    <p class="eval-title">Design Based</p>
+                    <p class="eval-param">Visual Appeal &amp; Layout</p>
+                  </div>
+                </div>
+                <p class="caption">Flip to see what judges look for.</p>
+              </div>
+              <div class="face face--back">
+                <p class="eval-title" style="margin:0 0 var(--grid-16);">Visual Appeal &amp; Layout</p>
+                <p class="eval-back">Overall aesthetic quality, layout structure, and readability of your submission.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal">
+            <div class="flip__inner">
+              <div class="face face--front tilt" data-tilt>
+                <div class="score">10 PTS</div>
+                <div class="eval-top">
+                  <svg class="ring" viewBox="0 0 100 100" data-ring="3" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="var(--accent-primary)" stroke-width="8" fill="none" stroke-linecap="round"
+                      stroke-dasharray="251.2" stroke-dashoffset="251.2" data-ring-stroke />
+                  </svg>
+                  <div>
+                    <p class="eval-title">UX Based</p>
+                    <p class="eval-param">User Experience &amp; Navigation</p>
+                  </div>
+                </div>
+                <p class="caption">Flip to see what judges look for.</p>
+              </div>
+              <div class="face face--back">
+                <p class="eval-title" style="margin:0 0 var(--grid-16);">User Experience &amp; Navigation</p>
+                <p class="eval-back">How intuitive and easy the redesigned page is for real users to navigate.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal">
+            <div class="flip__inner">
+              <div class="face face--front tilt" data-tilt>
+                <div class="score">10 PTS</div>
+                <div class="eval-top">
+                  <svg class="ring" viewBox="0 0 100 100" data-ring="4" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="var(--accent-primary)" stroke-width="8" fill="none" stroke-linecap="round"
+                      stroke-dasharray="251.2" stroke-dashoffset="251.2" data-ring-stroke />
+                  </svg>
+                  <div>
+                    <p class="eval-title">Innovation</p>
+                    <p class="eval-param">Original Feature</p>
+                  </div>
+                </div>
+                <p class="caption">Flip to see what judges look for.</p>
+              </div>
+              <div class="face face--back">
+                <p class="eval-title" style="margin:0 0 var(--grid-16);">Original Feature</p>
+                <p class="eval-back">Creativity and usefulness of the new feature you introduced to the hackathon page.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIZES -->
+    <section class="section" id="prizes" style="background: var(--bg-elevated);">
+      <div class="container prizes">
+        <p class="label reveal">06 / REWARDS</p>
+        <h1 class="big-accent reveal">₹3,00,000+</h1>
+        <p class="subhead reveal">per Track Winner</p>
+
+        <svg class="trophy reveal" viewBox="0 0 100 100" fill="none" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 22h36v10c0 16-10 30-18 30S32 48 32 32V22Z" data-trophy-path />
+          <path d="M32 28H22c0 14 10 20 20 20" data-trophy-path />
+          <path d="M68 28h10c0 14-10 20-20 20" data-trophy-path />
+          <path d="M44 62v10h12V62" data-trophy-path />
+          <path d="M38 72h24v10H38z" data-trophy-path />
+        </svg>
+
+        <div class="prize-cards">
+          <div class="prize-card glass tilt reveal" data-tilt>
+            <h3 class="h3">Hack &amp; Solve</h3>
+            <div class="prize-amt">₹3,00,000+</div>
+            <p class="caption">2 winners selected per track</p>
+          </div>
+          <div class="prize-card glass tilt reveal" data-tilt>
+            <h3 class="h3">Devcation Revamp</h3>
+            <div class="prize-amt">₹3,00,000+</div>
+            <p class="caption">2 winners selected per track</p>
+          </div>
+        </div>
+
+        <p class="note reveal">🎓 Participation certificates for all attendees</p>
+      </div>
+    </section>
+
+    <!-- SUBMISSION -->
+    <section class="section" id="submission" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="center-header">
+          <p class="label reveal">07 / SUBMISSION</p>
+          <h1 class="h1 reveal">What to Submit</h1>
+          <p class="muted reveal" style="margin-top: var(--grid-16); max-width: 720px; margin-inline: auto;">
+            Clean deliverables. Clear proof. A submission that feels shippable.
+          </p>
+        </div>
+
+        <div class="tabs glass reveal">
+          <div class="tabbar" role="tablist" aria-label="Submission tracks">
+            <button class="tab is-active" id="tabHack" role="tab" aria-selected="true" aria-controls="panelHack" data-hover>Hack &amp; Solve</button>
+            <button class="tab" id="tabRevamp" role="tab" aria-selected="false" aria-controls="panelRevamp" data-hover>Devcation Revamp</button>
+          </div>
+
+          <div class="tabpanel" id="panelHack" role="tabpanel" aria-labelledby="tabHack">
+            <div class="req"><div class="n">1</div><p>GitHub Repository with all code</p></div>
+            <div class="req"><div class="n">2</div><p>Deployed live link (Vercel/Netlify)</p></div>
+            <div class="req"><div class="n">3</div><p>Short doc listing 3–5 key prompts used</p></div>
+            <div class="req"><div class="n">4</div><p>Screenshot of the landing page</p></div>
+          </div>
+
+          <div class="tabpanel" id="panelRevamp" role="tabpanel" aria-labelledby="tabRevamp" hidden>
+            <div class="req"><div class="n">1</div><p>Figma file link with the redesigned interface</p></div>
+            <div class="req"><div class="n">2</div><p>Short document listing 3–5 key prompts used during design</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="background: var(--bg-secondary);">
+      <div class="container">
+        <div class="center-header">
+          <p class="label reveal">08 / FAQ</p>
+          <h1 class="h1 reveal">Common Questions</h1>
+        </div>
+
+        <div class="faq">
+          <div class="acc reveal">
+            <div class="acc__head" data-acc>
+              <p class="acc__q">Who can participate?</p>
+              <div class="acc__icon" aria-hidden="true">+</div>
+            </div>
+            <div class="acc__a">
+              <p>Any student from any college can participate. Teams of 2–4 members. Individual participation is not allowed.</p>
+            </div>
+          </div>
+          <div class="acc reveal">
+            <div class="acc__head" data-acc>
+              <p class="acc__q">What tools can I use?</p>
+              <div class="acc__icon" aria-hidden="true">+</div>
+            </div>
+            <div class="acc__a">
+              <p>You're free to use any AI or design tools — Figma, ChatGPT, Claude, Gemini, Cursor, v0, Framer, etc. The tools don't matter; the output does.</p>
+            </div>
+          </div>
+          <div class="acc reveal">
+            <div class="acc__head" data-acc>
+              <p class="acc__q">Is it free to participate?</p>
+              <div class="acc__icon" aria-hidden="true">+</div>
+            </div>
+            <div class="acc__a">
+              <p>Yes, completely free. Register on Unstop and you're in.</p>
+            </div>
+          </div>
+          <div class="acc reveal">
+            <div class="acc__head" data-acc>
+              <p class="acc__q">Can I participate solo?</p>
+              <div class="acc__icon" aria-hidden="true">+</div>
+            </div>
+            <div class="acc__a">
+              <p>No, this is a team event. Form a team of 2–4 members before registering.</p>
+            </div>
+          </div>
+          <div class="acc reveal">
+            <div class="acc__head" data-acc>
+              <p class="acc__q">Who judges the final submissions?</p>
+              <div class="acc__icon" aria-hidden="true">+</div>
+            </div>
+            <div class="acc__a">
+              <p>A panel of industry designers and developers from GDG on Campus IGDTUW. Their decisions are final.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER anchor -->
+    <section class="section" id="register" style="background: var(--bg-primary); padding-top: var(--grid-96); padding-bottom: var(--grid-96);">
+      <div class="container">
+        <div class="glass reveal" style="padding: var(--grid-48); border-radius: var(--radius-20); text-align:center;">
+          <p class="label">09 / REGISTER</p>
+          <h1 class="h1" style="margin-top: var(--grid-16);">Ready to build something iconic?</h1>
+          <p class="muted" style="margin-top: var(--grid-16); max-width: 720px; margin-inline: auto;">
+            Register on Unstop and join the weekend where designers and developers ship at full speed.
+          </p>
+          <div style="margin-top: var(--grid-32); display:flex; gap: var(--grid-16); justify-content:center; flex-wrap:wrap;">
+            <a class="btn btn--primary" href="#top" data-hover>Register Now</a>
+            <a class="btn btn--ghost" href="#submission" data-hover>Submission Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-logo">DEVCATION'26</p>
+        <p class="caption" style="margin-top: 8px;">Built with ☕ and code</p>
+      </div>
+      <div class="footer-links" aria-label="Footer navigation">
+        <a href="#about" data-nav>About</a>
+        <a href="#tracks" data-nav>Tracks</a>
+        <a href="#timeline" data-nav>Timeline</a>
+        <a href="#prizes" data-nav>Prizes</a>
+        <a href="#faq" data-nav>FAQ</a>
+      </div>
+      <div class="socials" aria-label="Social links">
+        <a class="social" href="#top" aria-label="Instagram" data-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+            <path d="M16.5 11.7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"></path>
+            <path d="M17.8 6.4h.01"></path>
+          </svg>
+        </a>
+        <a class="social" href="#top" aria-label="LinkedIn" data-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v2"></path>
+            <path d="M2 9h4v12H2z"></path>
+            <path d="M4 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"></path>
+          </svg>
+        </a>
+        <a class="social" href="#top" aria-label="GitHub" data-hover>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-4 1.3-4-2-5-2"></path>
+            <path d="M15 22v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.6-1.3 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.3a11.4 11.4 0 0 0-6 0C6.5 3.7 5.5 4 5.5 4a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.9 5.7 5.6 6a2.8 2.8 0 0 0-.8 2.2V22"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="container copyright">© 2025 GDG on Campus IGDTUW. All rights reserved.</div>
+  </footer>
+
+  <div class="modal" id="interestModal" aria-hidden="true">
+    <div class="modal__card glass" role="dialog" aria-modal="true" aria-label="Join the Waitlist">
+      <button class="modal__close" id="modalClose" aria-label="Close" data-hover>×</button>
+      <div id="interest-form">
+        <p class="h2" style="font-size: clamp(22px, 3vw, 28px);">Join the Waitlist</p>
+        <p class="caption" style="margin-top: 8px;">Get notified + register on Unstop</p>
+
+        <form id="interestForm" style="margin-top: var(--grid-24);">
+          <div class="field">
+            <label for="i-name">Name</label>
+            <input id="i-name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="i-email">Email</label>
+            <input id="i-email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="i-college">College</label>
+            <input id="i-college" type="text" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="i-track">Track</label>
+            <select id="i-track" required>
+              <option>Hack &amp; Solve</option>
+              <option>Devcation Revamp</option>
+            </select>
+          </div>
+
+          <div class="modal__actions">
+            <button class="btn btn--primary" id="notify-btn" type="submit" data-hover>Notify Me</button>
+            <a class="btn btn--ghost" id="skip-unstop" href="https://unstop.com/hackathons/devcation-hack-n-solve-iit-delhi-1659241" target="_blank" rel="noopener noreferrer" data-hover>Skip → Register on Unstop</a>
+          </div>
+          <div class="form-error" id="form-error" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      // Track visit on page load
+      fetch('/api/track-visit', { method: 'POST' }).catch(() => {});
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+      const UNSTOP_URL = 'https://unstop.com/hackathons/devcation-hack-n-solve-iit-delhi-1659241';
+
+      // Smooth anchor navigation (also closes mobile nav)
+      const nav = document.getElementById('nav');
+      const mobileNav = document.getElementById('mobileNav');
+      const hamburger = document.getElementById('hamburger');
+      function setMobileNav(open) {
+        if (!mobileNav || !hamburger) return;
+        mobileNav.classList.toggle('is-open', open);
+        hamburger.classList.toggle('is-open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        mobileNav.setAttribute('aria-hidden', String(!open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+      }
+      hamburger?.addEventListener('click', () => setMobileNav(!mobileNav.classList.contains('is-open')));
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMobileNav(false);
+      });
+      document.querySelectorAll('[data-nav]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const el = document.querySelector(href);
+          if (!el) return;
+          e.preventDefault();
+          setMobileNav(false);
+          el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      // Live interest counter
+      fetch('/api/registrations')
+        .then(r => r.json())
+        .then(d => {
+          const el = document.getElementById('reg-count');
+          if (el && typeof d?.count === 'number') el.textContent = d.count;
+        })
+        .catch(() => {});
+
+      // Navbar glass after 80px
+      const scrollBar = document.getElementById('scrollBar');
+      const onScroll = () => {
+        const y = window.scrollY || 0;
+        nav?.classList.toggle('is-glass', y > 80);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        if (scrollBar) scrollBar.style.width = (p * 100).toFixed(3) + '%';
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Scroll spy
+      const navLinks = Array.from(document.querySelectorAll('.nav__links a[data-nav]'));
+      const linkById = new Map(navLinks.map(a => [a.getAttribute('href')?.slice(1), a]));
+      const sections = Array.from(document.querySelectorAll('main section[id]')).filter(s => linkById.has(s.id));
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          navLinks.forEach(a => a.classList.remove('is-active'));
+          const a = linkById.get(entry.target.id);
+          if (a) a.classList.add('is-active');
+        }
+      }, { root: null, threshold: 0.4 });
+      sections.forEach(s => io.observe(s));
+
+      // Custom cursor (disabled on touch)
+      const cursor = document.querySelector('.cursor');
+      const ring = document.getElementById('cursorRing');
+      const dot = document.getElementById('cursorDot');
+      if (cursor && ring && dot && !isTouch) {
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let ringX = mouseX, ringY = mouseY;
+        const lerpFactor = 0.08;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.left = mouseX + 'px';
+          dot.style.top = mouseY + 'px';
+        }, { passive: true });
+        const tick = () => {
+          ringX += (mouseX - ringX) * lerpFactor;
+          ringY += (mouseY - ringY) * lerpFactor;
+          ring.style.left = ringX + 'px';
+          ring.style.top = ringY + 'px';
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+
+        const hoverables = () => document.querySelectorAll('a, button, [data-hover]');
+        const setHover = (on) => cursor.classList.toggle('is-hover', on);
+        hoverables().forEach(el => {
+          el.addEventListener('mouseenter', () => setHover(true));
+          el.addEventListener('mouseleave', () => setHover(false));
+        });
+      } else {
+        document.body.style.cursor = 'auto';
+      }
+
+      // Hero headline letter spans + GSAP intro
+      const headline = document.getElementById('heroHeadline');
+      if (headline) {
+        const text = headline.textContent || '';
+        headline.textContent = '';
+        const frag = document.createDocumentFragment();
+        for (const ch of text) {
+          const span = document.createElement('span');
+          span.className = 'char';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          frag.appendChild(span);
+        }
+        headline.appendChild(frag);
+      }
+
+      // Countdown (Apr 4, 2026 00:00:00 UTC)
+      const targetUTC = Date.UTC(2026, 3, 4, 0, 0, 0); // months are 0-indexed
+      const cdContainers = {
+        days: document.querySelector('[data-unit="days"]'),
+        hours: document.querySelector('[data-unit="hours"]'),
+        minutes: document.querySelector('[data-unit="minutes"]'),
+        seconds: document.querySelector('[data-unit="seconds"]'),
+      };
+      const prev = { days: '', hours: '', minutes: '', seconds: '' };
+
+      function pad(num, len) {
+        const s = String(num);
+        return s.length >= len ? s : '0'.repeat(len - s.length) + s;
+      }
+
+      function ensureDigits(container, count) {
+        if (!container) return [];
+        const existing = Array.from(container.querySelectorAll('.digit'));
+        while (existing.length < count) {
+          const d = document.createElement('span');
+          d.className = 'digit';
+          d.innerHTML = '<span class="front">0</span><span class="back">0</span>';
+          container.appendChild(d);
+          existing.push(d);
+        }
+        while (existing.length > count) {
+          existing.pop()?.remove();
+        }
+        return existing;
+      }
+
+      function flipDigit(digitEl, nextChar) {
+        if (!digitEl) return;
+        const front = digitEl.querySelector('.front');
+        const back = digitEl.querySelector('.back');
+        if (!front || !back) return;
+        if (front.textContent === nextChar) return;
+        back.textContent = nextChar;
+        digitEl.classList.remove('is-flipping');
+        void digitEl.offsetWidth;
+        digitEl.classList.add('is-flipping');
+        setTimeout(() => {
+          front.textContent = nextChar;
+          digitEl.classList.remove('is-flipping');
+          back.textContent = nextChar;
+        }, 310);
+      }
+
+      function setDigits(unit, str) {
+        const container = cdContainers[unit];
+        if (!container) return;
+        const digits = ensureDigits(container, str.length);
+        for (let i = 0; i < str.length; i++) {
+          flipDigit(digits[i], str[i]);
+        }
+      }
+
+      function tickCountdown() {
+        const now = Date.now();
+        const diffMs = Math.max(0, targetUTC - now);
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        const dd = pad(days, Math.max(2, String(days).length));
+        const hh = pad(hours, 2);
+        const mm = pad(minutes, 2);
+        const ss = pad(seconds, 2);
+
+        if (prev.days !== dd) { setDigits('days', dd); prev.days = dd; }
+        if (prev.hours !== hh) { setDigits('hours', hh); prev.hours = hh; }
+        if (prev.minutes !== mm) { setDigits('minutes', mm); prev.minutes = mm; }
+        if (prev.seconds !== ss) { setDigits('seconds', ss); prev.seconds = ss; }
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // Waitlist modal (intercepts Register Now clicks)
+      const modal = document.getElementById('interestModal');
+      const modalClose = document.getElementById('modalClose');
+      const interestForm = document.getElementById('interestForm');
+      const skipUnstop = document.getElementById('skip-unstop');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        document.getElementById('form-error') && (document.getElementById('form-error').textContent = '');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-register]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal();
+        });
+      });
+      skipUnstop?.addEventListener('click', () => closeModal());
+      modalClose?.addEventListener('click', () => closeModal());
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      async function submitInterest(e) {
+        e.preventDefault();
+        const btn = document.getElementById('notify-btn');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+
+        const data = {
+          name: document.getElementById('i-name').value,
+          email: document.getElementById('i-email').value,
+          college: document.getElementById('i-college').value,
+          track: document.getElementById('i-track').value
+        };
+
+        try {
+          const res = await fetch('/api/register-interest', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const json = await res.json();
+
+          if (json.success) {
+            document.getElementById('interest-form').innerHTML = `
+              <div style="text-align:center;padding:32px 0">
+                <div style="font-size:48px">✓</div>
+                <p style="color:var(--accent-primary);font-size:18px;
+                           font-family:'Syne',sans-serif;margin-top:16px">
+                  ${json.message}
+                </p>
+                <a href="${UNSTOP_URL}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="display:inline-block;margin-top:24px;
+                          background:var(--accent-primary);color:#000;
+                          padding:12px 32px;border-radius:8px;
+                          font-family:'Syne',sans-serif;font-weight:700;
+                          text-decoration:none">
+                  Register on Unstop →
+                </a>
+              </div>`;
+            fetch('/api/registrations')
+              .then(r => r.json())
+              .then(d => {
+                const el = document.getElementById('reg-count');
+                if (el && typeof d?.count === 'number') el.textContent = d.count;
+              })
+              .catch(() => {});
+          } else {
+            document.getElementById('form-error').textContent = json.message;
+            btn.textContent = 'Notify Me';
+            btn.disabled = false;
+          }
+        } catch {
+          document.getElementById('form-error').textContent =
+            'Something went wrong. Try again.';
+          btn.textContent = 'Notify Me';
+          btn.disabled = false;
+        }
+      }
+      interestForm?.addEventListener('submit', submitInterest);
+
+      // Cinematic intro
+      const intro = document.getElementById('intro');
+      const introSkip = document.getElementById('introSkip');
+      const introTitle = document.getElementById('introTitle');
+      let introTimers = [];
+
+      function clearIntroTimers() {
+        introTimers.forEach(t => clearTimeout(t));
+        introTimers = [];
+      }
+
+      function finishIntro() {
+        if (!intro) return;
+        clearIntroTimers();
+        if (window.gsap && !prefersReduced) {
+          gsap.to(intro, { y: -window.innerHeight, duration: 0.7, ease: 'power2.inOut' });
+        } else {
+          intro.style.transform = 'translateY(-100vh)';
+          intro.style.transition = 'transform 0.7s ease-in-out';
+        }
+        document.body.classList.remove('is-intro');
+        intro.setAttribute('aria-hidden', 'true');
+        introTimers.push(setTimeout(() => { intro.style.display = 'none'; }, 820));
+      }
+
+      function startIntro() {
+        if (!intro) return;
+        document.body.classList.add('is-intro');
+
+        const paths = Array.from(intro.querySelectorAll('[data-intro-path]'));
+        const setStroke = (p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = String(len);
+          p.style.strokeDashoffset = String(len);
+        };
+        paths.forEach(setStroke);
+
+        if (window.gsap && !prefersReduced) {
+          gsap.set(paths, { strokeDashoffset: (i, t) => t.getTotalLength(), fillOpacity: 0 });
+          gsap.to(paths, {
+            strokeDashoffset: 0,
+            duration: 1.5,
+            ease: 'power2.out',
+            stagger: 0.08
+          });
+          gsap.to(paths, {
+            fillOpacity: 1,
+            duration: 0.4,
+            ease: 'power2.out',
+            delay: 1.45
+          });
+        } else {
+          // Minimal fallback
+          paths.forEach((p, i) => {
+            introTimers.push(setTimeout(() => {
+              p.style.transition = 'stroke-dashoffset 1.2s ease, fill-opacity 0.4s ease';
+              p.style.strokeDashoffset = '0';
+              p.style.fillOpacity = '1';
+            }, i * 80));
+          });
+        }
+
+        // Type DEVCATION'26 letter by letter (0.08s)
+        const titleText = "DEVCATION'26";
+        if (introTitle) introTitle.textContent = '';
+        introTimers.push(setTimeout(() => {
+          let i = 0;
+          const typeTick = () => {
+            if (!introTitle) return;
+            introTitle.textContent = titleText.slice(0, i + 1);
+            i++;
+            if (i < titleText.length) {
+              introTimers.push(setTimeout(typeTick, 80));
+            } else {
+              // Glitch: white → accent → white (3 frames, 50ms each)
+              const frames = ['#FFFFFF', '#00FFB2', '#FFFFFF'];
+              frames.forEach((c, idx) => {
+                introTimers.push(setTimeout(() => {
+                  introTitle.style.color = c;
+                  introTitle.classList.add('is-glitch');
+                }, idx * 50));
+              });
+              introTimers.push(setTimeout(() => introTitle.classList.remove('is-glitch'), 160));
+            }
+          };
+          typeTick();
+        }, 1550));
+
+        // After 2.8s: slide away + main fades in
+        introTimers.push(setTimeout(() => finishIntro(), 2800));
+      }
+
+      introSkip?.addEventListener('click', () => finishIntro());
+      startIntro();
+
+      // Timeline: drag-to-scroll with momentum + progress based on scroll
+      const scroller = document.getElementById('timelineScroller');
+      const progress = document.getElementById('timelineProgress');
+      const milestones = Array.from(document.querySelectorAll('.milestone'));
+      let isDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let vx = 0;
+      let lastX = 0;
+      let lastT = 0;
+      function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+      function updateTimelineProgress() {
+        if (!scroller || !progress) return;
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        const p = max > 0 ? clamp(scroller.scrollLeft / max, 0, 1) : 0;
+        progress.style.width = (p * 100).toFixed(3) + '%';
+
+        const idx = Math.round(p * (milestones.length - 1));
+        milestones.forEach((m, i) => {
+          m.classList.toggle('is-active', i === idx);
+          m.classList.toggle('is-past', i < idx);
+        });
+      }
+      scroller?.addEventListener('scroll', updateTimelineProgress, { passive: true });
+      updateTimelineProgress();
+
+      function momentumStep() {
+        if (!scroller || isDown) return;
+        if (Math.abs(vx) < 0.02) { vx = 0; return; }
+        scroller.scrollLeft -= vx * 16;
+        vx *= 0.92;
+        updateTimelineProgress();
+        requestAnimationFrame(momentumStep);
+      }
+
+      scroller?.addEventListener('mousedown', (e) => {
+        isDown = true;
+        scroller.classList.add('is-dragging');
+        startX = e.pageX;
+        lastX = e.pageX;
+        startScrollLeft = scroller.scrollLeft;
+        vx = 0;
+        lastT = performance.now();
+      });
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        requestAnimationFrame(momentumStep);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDown || !scroller) return;
+        e.preventDefault();
+        const x = e.pageX;
+        const walk = (x - startX) * 1.0;
+        scroller.scrollLeft = startScrollLeft - walk;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastT);
+        vx = (x - lastX) / dt * 18; // px per frame approximation
+        lastX = x;
+        lastT = now;
+        updateTimelineProgress();
+      }, { passive: false });
+      scroller?.addEventListener('mouseleave', () => { if (isDown) { isDown = false; requestAnimationFrame(momentumStep); }});
+
+      // Tabs: fade out/in
+      const tabHack = document.getElementById('tabHack');
+      const tabRevamp = document.getElementById('tabRevamp');
+      const panelHack = document.getElementById('panelHack');
+      const panelRevamp = document.getElementById('panelRevamp');
+      function switchTab(which) {
+        const toHack = which === 'hack';
+        tabHack?.classList.toggle('is-active', toHack);
+        tabRevamp?.classList.toggle('is-active', !toHack);
+        tabHack?.setAttribute('aria-selected', String(toHack));
+        tabRevamp?.setAttribute('aria-selected', String(!toHack));
+        const show = toHack ? panelHack : panelRevamp;
+        const hide = toHack ? panelRevamp : panelHack;
+        if (!show || !hide) return;
+        const dur = prefersReduced ? 0 : 0.3;
+        hide.style.transition = `opacity ${dur}s ease, transform ${dur}s ease`;
+        show.style.transition = `opacity ${dur}s ease, transform ${dur}s ease`;
+        hide.style.opacity = '0';
+        hide.style.transform = 'translateY(10px)';
+        setTimeout(() => {
+          hide.hidden = true;
+          show.hidden = false;
+          show.style.opacity = '0';
+          show.style.transform = 'translateY(10px)';
+          requestAnimationFrame(() => {
+            show.style.opacity = '1';
+            show.style.transform = 'translateY(0px)';
+          });
+        }, dur * 1000);
+      }
+      tabHack?.addEventListener('click', () => switchTab('hack'));
+      tabRevamp?.addEventListener('click', () => switchTab('revamp'));
+
+      // FAQ accordion
+      document.querySelectorAll('.acc').forEach((acc) => {
+        const head = acc.querySelector('[data-acc]');
+        const body = acc.querySelector('.acc__a');
+        if (!head || !body) return;
+        head.addEventListener('click', () => {
+          const open = !acc.classList.contains('is-open');
+          document.querySelectorAll('.acc.is-open').forEach(a => {
+            if (a === acc) return;
+            a.classList.remove('is-open');
+            const b = a.querySelector('.acc__a');
+            if (b) b.style.maxHeight = '0px';
+          });
+          acc.classList.toggle('is-open', open);
+          body.style.maxHeight = open ? (body.scrollHeight + 18) + 'px' : '0px';
+        });
+      });
+
+      // Card tilt (max ±5deg, perspective 1000px)
+      const tiltEls = Array.from(document.querySelectorAll('[data-tilt]'));
+      function attachTilt(el) {
+        let rect = null;
+        let raf = 0;
+        function update(e) {
+          rect = rect || el.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rx = (0.5 - py) * 10; // ±5
+          const ry = (px - 0.5) * 10; // ±5
+          el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        }
+        function onMove(e) {
+          if (raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => update(e));
+        }
+        function onEnter() { rect = el.getBoundingClientRect(); }
+        function onLeave() {
+          rect = null;
+          el.style.transform = '';
+        }
+        el.addEventListener('mouseenter', onEnter);
+        el.addEventListener('mousemove', onMove);
+        el.addEventListener('mouseleave', onLeave);
+      }
+      tiltEls.forEach(attachTilt);
+
+      // GSAP animations
+      if (window.gsap && window.ScrollTrigger && !prefersReduced) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero letters
+        const chars = document.querySelectorAll('#heroHeadline .char');
+        gsap.set(chars, { y: 60, opacity: 0 });
+        gsap.to(chars, {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.out',
+          stagger: 0.05,
+          onComplete: () => {
+            gsap.to('#heroSub', { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.3 });
+          }
+        });
+        gsap.to('.hero__tag.reveal, .hero__cta.reveal, #countdown.reveal', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.15 });
+
+        // Section reveals
+        gsap.utils.toArray('.reveal').forEach((el) => {
+          if (el.closest('#hero')) return;
+          gsap.fromTo(el, { opacity: 0, y: 14 }, {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 85%' }
+          });
+        });
+
+        // About stat cards stagger slide-in from right
+        gsap.fromTo('.stat-card', { opacity: 0, x: 40 }, {
+          opacity: 1, x: 0, duration: 0.9, ease: 'power3.out', stagger: 0.15,
+          scrollTrigger: { trigger: '#about', start: 'top 70%' }
+        });
+
+        // Constraints list stagger slide-in from left
+        gsap.fromTo('#constraints .constraint-item', { opacity: 0, x: -20 }, {
+          opacity: 1, x: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1,
+          scrollTrigger: { trigger: '#constraints', start: 'top 70%' }
+        });
+
+        // Timeline progress line fill
+        gsap.fromTo('#timelineProgress', { width: '0%' }, {
+          width: '100%',
+          ease: 'none',
+          scrollTrigger: { trigger: '#timeline', start: 'top 70%', end: 'bottom 30%', scrub: 1.2 }
+        });
+
+        // Eval rings animate stroke-dashoffset
+        const ringStrokes = gsap.utils.toArray('[data-ring-stroke]');
+        ringStrokes.forEach((c) => {
+          const full = parseFloat(c.getAttribute('stroke-dasharray') || '251.2') || 251.2;
+          gsap.fromTo(c, { strokeDashoffset: full }, {
+            strokeDashoffset: 0,
+            duration: 1.2,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: c.closest('#evaluation') || c, start: 'top 70%' }
+          });
+        });
+
+        // Trophy draw animation
+        const trophyPaths = gsap.utils.toArray('[data-trophy-path]');
+        trophyPaths.forEach((p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = len;
+        });
+        gsap.to(trophyPaths, {
+          strokeDashoffset: 0,
+          duration: 1.2,
+          ease: 'power2.out',
+          stagger: 0.12,
+          scrollTrigger: { trigger: '#prizes', start: 'top 70%' }
+        });
+      } else {
+        // Reduced motion: show reveals immediately
+        document.querySelectorAll('.reveal').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        const heroSub = document.getElementById('heroSub');
+        if (heroSub) { heroSub.style.opacity = '1'; heroSub.style.transform = 'none'; }
+      }
+    })();
+  </script>
+</body>
+</html>
